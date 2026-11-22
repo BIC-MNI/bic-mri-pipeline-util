@@ -1,8 +1,9 @@
-import csv
 import re
 import shutil
 from dataclasses import dataclass
 from pathlib import Path
+
+from bic_util.bids.participants import BidsParticipantsTsvFile
 
 
 @dataclass
@@ -82,26 +83,16 @@ def copy_bids_participants_tsv_sessions(
 ):
     """Copy participants.tsv, retaining only subjects in the specified sessions."""
 
-    bids_subject_labels = [bids_session.subject for bids_session in bids_sessions]
+    subject_labels = {bids_session.subject for bids_session in bids_sessions}
     input_participants_path = input_bids_path / 'participants.tsv'
     output_participants_path = output_bids_path / 'participants.tsv'
 
     if not input_participants_path.exists():
         return
 
-    with input_participants_path.open() as input_participants_file:
-        reader = csv.DictReader(input_participants_file.readlines(), delimiter='\t')
-
-    if reader.fieldnames is None or 'participant_id' not in reader.fieldnames:
-        return
-
-    with output_participants_path.open('w') as output_participants_file:
-        writer = csv.DictWriter(output_participants_file, fieldnames=reader.fieldnames, delimiter='\t')
-        writer.writeheader()
-        for row in reader:
-            bids_subject_label = re.sub(r'^sub-', '', row['participant_id'])
-            if bids_subject_label in bids_subject_labels:
-                writer.writerow(row)
+    participants = BidsParticipantsTsvFile.read(input_participants_path)
+    participants.rows = [row for row in participants.rows if row.participant_id in subject_labels]
+    participants.write(output_participants_path)
 
 
 def has_bids_session(bids_path: Path, bids_session: BidsSession) -> bool:
