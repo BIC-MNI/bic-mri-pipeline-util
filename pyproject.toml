@@ -22,11 +22,11 @@ dev = [
 packages = ["src/bic_util"]
 
 [tool.pyright]
-include = ["src"]
-strict = ["src"]
+include = ["src", "tests"]
+strict = ["src", "tests"]
 
 [tool.ruff]
-include = ["src/**/*.py"]
+include = ["src/**/*.py", "tests/**/*.py"]
 line-length = 120
 preview = true
 
