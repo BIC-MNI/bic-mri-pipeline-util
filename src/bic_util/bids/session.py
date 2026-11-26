@@ -17,7 +17,7 @@ class BidsSession:
 def get_bids_sessions(bids_path: Path) -> list[BidsSession]:
     """Get the subject and session pairs present in a BIDS dataset."""
 
-    bids_sessions: list[BidsSession] = []
+    bids_sessions = []
 
     for subject_dir_path in bids_path.iterdir():
         if not subject_dir_path.is_dir():

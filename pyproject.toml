@@ -14,16 +14,25 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "pyright",
+    "pyrefly>=1.5",
     "ruff",
+    "types-paramiko",
 ]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/bic_util"]
 
-[tool.pyright]
-include = ["src", "tests"]
-strict = ["src", "tests"]
+[tool.pyrefly]
+project-includes = ["src", "tests"]
+preset = "strict"
+
+[tool.pyrefly.errors]
+unknown-attribute-access = "error"
+unknown-attribute-type = "error"
+unknown-variable-type = "error"
+unknown-return-type = "error"
+unknown-argument-type = "error"
+unknown-from-error = "error"
 
 [tool.ruff]
 include = ["src/**/*.py", "tests/**/*.py"]
@@ -32,4 +41,5 @@ preview = true
 
 [tool.ruff.lint]
 ignore = ["E203", "E221", "E241", "E251"]
-select = ["E", "F", "I", "N", "PTH", "RUF", "UP", "W"]
+# Require parameter annotations even when a default lets Pyrefly infer a type.
+select = ["ANN001", "ANN002", "ANN003", "E", "F", "I", "N", "PTH", "RUF", "UP", "W"]

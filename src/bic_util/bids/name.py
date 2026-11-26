@@ -40,7 +40,7 @@ class BidsName:
         else:
             extension = None
 
-        entries: dict[str, str | None] = {}
+        entries = {}
         for entry_string in name_string.split('_'):
             label_value = entry_string.split('-', maxsplit=1)
             label = label_value[0]

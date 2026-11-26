@@ -52,7 +52,7 @@ class BidsTsvFile(Generic[T]):
             fields = reader.fieldnames or []
             if not fields or fields[0] != cls.key_column or not all(fields) or len(set(fields)) != len(fields):
                 raise TabularMetadataError(f"Expected a unique header starting with {cls.key_column} in '{path}'.")
-            rows: list[T] = []
+            rows = []
             for data in reader:
                 if None in data or None in data.values():
                     raise TabularMetadataError(f"Incorrect cell count on line {reader.line_num} in '{path}'.")

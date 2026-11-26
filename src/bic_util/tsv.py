@@ -37,7 +37,7 @@ def upsert_tsv_row(file_path: Path, key_columns: str | tuple[str, ...], values: 
 
     columns.extend(column for column in values if column not in columns)
 
-    rows_by_key: dict[tuple[str, ...], dict[str, str]] = {}
+    rows_by_key = {}
     for row in rows:
         row_key = tuple(row[column] for column in key_columns)
         if row_key in rows_by_key:
